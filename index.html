@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Platform</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .form-section { margin-bottom: 2rem; }
+    .form-section h3 { margin-bottom: 0.5rem; color: var(--primary); }
+    .form-group { margin-bottom: 0.7rem; }
+    .form-group label { display: block; margin-bottom: 0.2rem; }
+    .form-group input, .form-group textarea { width: 100%; padding: 0.4rem; border-radius: 4px; border: 1px solid #e3e7ed; }
+    .form-group button { margin-top: 0.5rem; background: var(--primary); color: #fff; border: none; padding: 0.5rem 1.2rem; border-radius: 4px; cursor: pointer; }
+    .form-group button:hover { background: #1a4fa0; }
+    .result-table { margin-top: 1rem; }
+    .flex-row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .card { min-width: 320px; }
+    .section-title { font-size: 1.2rem; color: var(--primary); margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <header>Course Platform Dashboard</header>
+  <main class="container">
+    <section class="card">
+      <h2 class="section-title">Create</h2>
+      <div class="form-section">
+        <h3>Add Student</h3>
+        <form id="addStudentForm">
+          <div class="form-group"><label>Name</label><input name="name" required></div>
+          <div class="form-group"><label>Email</label><input name="email" required></div>
+          <div class="form-group"><button type="submit">Add Student</button></div>
+        </form>
+      </div>
+      <div class="form-section">
+        <h3>Add Instructor</h3>
+        <form id="addInstructorForm">
+          <div class="form-group"><label>Name</label><input name="name" required></div>
+          <div class="form-group"><label>Email</label><input name="email" required></div>
+          <div class="form-group"><button type="submit">Add Instructor</button></div>
+        </form>
+      </div>
+      <div class="form-section">
+        <h3>Add Course</h3>
+        <form id="addCourseForm">
+          <div class="form-group"><label>Title</label><input name="title" required></div>
+          <div class="form-group"><label>Description</label><textarea name="description" required></textarea></div>
+          <div class="form-group"><label>Start Date</label><input name="start_date" type="date" required></div>
+          <div class="form-group"><label>End Date</label><input name="end_date" type="date" required></div>
+          <div class="form-group"><button type="submit">Add Course</button></div>
+        </form>
+      </div>
+    </section>
+    <section class="card">
+      <h2 class="section-title">Read</h2>
+      <div class="form-section">
+        <h3>All Students</h3>
+        <button onclick="fetchStudents()">Refresh</button>
+        <div id="studentsTable" class="result-table"></div>
+      </div>
+      <div class="form-section">
+        <h3>All Instructors</h3>
+        <button onclick="fetchInstructors()">Refresh</button>
+        <div id="instructorsTable" class="result-table"></div>
+      </div>
+      <div class="form-section">
+        <h3>All Courses</h3>
+        <button onclick="loadCourses()">Refresh</button>
+        <div id="coursesTable" class="result-table"></div>
+      </div>
+      <div class="form-section">
+        <h3>Students in Course</h3>
+        <select id="courseSelect" class="form-group"></select>
+        <div id="studentsInCourseTable" class="result-table"></div>
+      </div>
+      <div class="form-section">
+        <h3>Courses Instructor Teaches</h3>
+        <select id="instructorSelect" class="form-group"></select>
+        <div id="coursesInInstructorTable" class="result-table"></div>
+      </div>             
+    </section>
+    <section class="card">
+      <h2 class="section-title">Update</h2>
+      <div class="form-section">
+        <h3>Update Student</h3>
+        <form id="updateStudentForm">
+          <div class="form-group"><label>Student ID</label><input name="student_id" required></div>
+          <div class="form-group"><label>Name</label><input name="name" required></div>
+          <div class="form-group"><label>Email</label><input name="email" required></div>
+          <div class="form-group"><button type="submit">Update Student</button></div>
+        </form>
+      </div>
+      <div class="form-section">
+        <h3>Update Instructor</h3>
+        <form id="updateInstructorForm">
+          <div class="form-group"><label>Instructor ID</label><input name="instructor_id" required></div>
+          <div class="form-group"><label>Name</label><input name="name" required></div>
+          <div class="form-group"><label>Email</label><input name="email" required></div>
+          <div class="form-group"><button type="submit">Update Instructor</button></div>
+        </form>
+      </div>
+      <div class="form-section">
+        <h3>Update Course</h3>
+        <form id="updateCourseForm">
+          <div class="form-group"><label>Course ID</label><input name="course_id" required></div>
+          <div class="form-group"><label>Title</label><input name="title" required></div>
+          <div class="form-group"><label>Description</label><textarea name="description" required></textarea></div>
+          <div class="form-group"><label>Start Date</label><input name="start_date" type="date" required></div>
+          <div class="form-group"><label>End Date</label><input name="end_date" type="date" required></div>
+          <div class="form-group"><button type="submit">Update Course</button></div>
+        </form>
+      </div>
+    </section>
+    <section class="card">
+      <h2 class="section-title">Delete</h2>
+      <div class="form-section">
+        <h3>Delete Student</h3>
+        <form id="deleteStudentForm">
+          <div class="form-group"><label>Student ID</label><input name="student_id" required></div>
+          <div class="form-group"><button type="submit">Delete Student</button></div>
+        </form>
+      </div>
+      <div class="form-section">
+        <h3>Delete Instructor</h3>
+        <form id="deleteInstructorForm">
+          <div class="form-group"><label>Instructor ID</label><input name="instructor_id" required></div>
+          <div class="form-group"><button type="submit">Delete Instructor</button></div>
+        </form>
+      </div>
+      <div class="form-section">
+        <h3>Delete Course</h3>
+        <form id="deleteCourseForm">
+          <div class="form-group"><label>Course ID</label><input name="course_id" required></div>
+          <div class="form-group"><button type="submit">Delete Course</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="scripts.js"></script>
+</body>
+</html>
